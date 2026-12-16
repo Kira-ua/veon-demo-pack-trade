@@ -1,0 +1,162 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import Pic from "./Pic.astro";
+import { directions, phone } from "../data/site";
+const last = directions.length - 1;
+---
+<section id="directions" class="dir section" data-rec="U-R002" aria-labelledby="dir-title">
+  <div class="container">
+    <div class="dir__head grid">
+      <h2 id="dir-title" class="h2 dir__title">Напрями</h2>
+      <p class="lead dir__intro">Дванадцять розділів каталогу в шести групах: від рулону стретч-плівки до спецтехніки. Знайдіть свою групу і зателефонуйте, щоб уточнити наявність.</p>
+    </div>
+
+    <ol class="dir__list">
+      {directions.map((d, i) => (
+        <li class:list={["dir__row", { "dir__row--last": i === last }]} data-draw style={`--gs:${d.size}; --gm:calc(1.375rem + ${i} * 0.225rem); --line-delay:${i * 80}ms`}>
+          <h3 class="dir__name">
+            <button class="dir__toggle" type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`dir-panel-${i}`} id={`dir-btn-${i}`}>
+              <span>{d.title}</span><Icon name="chevron" class="dir__chev" />
+            </button>
+          </h3>
+          <div class="dir__panel" id={`dir-panel-${i}`} role="region" aria-labelledby={`dir-btn-${i}`}>
+            <div class="dir__inner">
+              <ul class="dir__sections">
+                {d.sections.map((s) => (
+                  <li>{s.anchor ? <a class="dir__anchor" href={s.anchor}>{s.name}</a> : <FutureLink>{s.name}</FutureLink>}</li>
+                ))}
+              </ul>
+              <div class="dir__side">
+                <p class="dir__brands">{d.brands.join(", ")}</p>
+                <a class="tlink dir__cta" href={phone.href}><span>Уточнити наявність</span><Icon name="right" /></a>
+              </div>
+              {i === last && (
+                <Pic class="dir__photo" name="grader-changlin" widths={[480, 800, 1000]} width={1000} height={563}
+                  sizes="(min-width: 1024px) 30vw, 100vw" alt="Автогрейдер Changlin PY150H на майданчику" />
+              )}
+            </div>
+          </div>
+          {i === last && (
+            <Pic class="dir__photo-m" name="grader-changlin" widths={[480, 800]} width={800} height={450}
+              sizes="100vw" alt="Автогрейдер Changlin PY150H на майданчику" />
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .dir__head { row-gap: var(--s-2); margin-bottom: var(--s-6); }
+  .dir__title, .dir__intro { grid-column: 1 / -1; }
+  .dir__intro { max-width: 36rem; color: var(--color-muted); }
+  @media (min-width: 1024px) {
+    .dir__title { grid-column: 1 / span 4; }
+    .dir__intro { grid-column: 5 / span 6; align-self: end; }
+  }
+
+  .dir__row { position: relative; transition: background-color var(--dur-fast) var(--ease-out); }
+  .dir__row::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--color-line);
+    transform-origin: left;
+  }
+  .dir__list { border-bottom: 1px solid var(--color-line); }
+
+  /* Mobile scale: 22 → 40 px, row height grows with the type (design/review/review-finish.md #1) */
+  .dir__name { font-size: var(--gm); line-height: 1; font-weight: 700; }
+  .dir__toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
+    width: 100%; min-height: 56px; padding: var(--s-2) 0; border: 0; background: none; text-align: left; cursor: pointer;
+    font: inherit; line-height: 1;
+  }
+  @media (max-width: 1023px) {
+    .dir__toggle { padding-block: calc(var(--gm) * .45); }
+    .dir__inner :global(.dir__photo) { display: none; }
+    :global(.dir__photo-m) { display: block; margin-bottom: var(--s-3); }
+    :global(.dir__photo-m img) { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  }
+  
+  :global(.dir__chev) { width: 24px; height: 24px; flex: none; transition: transform 250ms var(--ease-out); }
+  .dir__toggle[aria-expanded="true"] :global(.dir__chev) { transform: rotate(180deg); }
+
+  /* Motion 3: accordion on mobile (rows of the grid open from 0fr to 1fr) */
+  .dir__panel { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 250ms var(--ease-out); }
+  .dir__inner { min-height: 0; overflow: hidden; display: grid; gap: var(--s-2); }
+  :global(.js) .dir__toggle[aria-expanded="false"] + .dir__panel,
+  :global(.js) .dir__name:has(.dir__toggle[aria-expanded="false"]) + .dir__panel { grid-template-rows: 0fr; }
+  :global(.js) .dir__name:has(.dir__toggle[aria-expanded="false"]) + .dir__panel .dir__inner { visibility: hidden; }
+  .dir__inner > :last-child { margin-bottom: var(--s-3); }
+  :global(.dir__chev) { display: none; }
+  :global(.js .dir__chev) { display: block; }
+
+  .dir__sections { display: grid; gap: 0; }
+  .dir__sections li { font-size: var(--fs-body); }
+  .dir__anchor { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-link); font-weight: 600; text-underline-offset: .25em; }
+  .dir__anchor:hover { color: var(--color-text); }
+  .dir__side { display: grid; gap: var(--s-1); justify-items: start; }
+  .dir__brands { font-weight: 600; }
+  .dir__cta { min-height: 44px; }
+  :global(.dir__photo img) { width: 100%; height: auto; aspect-ratio: 1000 / 563; object-fit: cover; }
+
+  @media (min-width: 1024px) {
+    .dir__row {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap);
+      padding-block: calc(var(--gs) * .5) calc(var(--gs) * .6);
+    }
+    .dir__row:hover { background: var(--color-surface); }
+    .dir__name { grid-column: 1 / span 4; padding-left: var(--s-2); font-size: var(--gs); }
+    :global(.dir__photo-m) { display: none; }
+    .dir__toggle { min-height: 0; padding: 0; cursor: default; pointer-events: none; }
+    :global(.dir__chev), :global(.js .dir__chev) { display: none; }
+    .dir__panel, :global(.js) .dir__name:has(.dir__toggle) + .dir__panel { grid-column: 5 / -1; grid-template-rows: 1fr; }
+    :global(.js) .dir__name:has(.dir__toggle) + .dir__panel .dir__inner { visibility: visible; }
+    .dir__inner { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--col-gap); overflow: visible; }
+    .dir__inner > :last-child { margin-bottom: 0; }
+    .dir__sections { grid-column: 1 / span 5; align-self: start; }
+    .dir__side { grid-column: 6 / -1; align-self: start; padding-right: var(--s-2); }
+    .dir__sections li { font-size: 1.0625rem; }
+    .dir__row--last .dir__side { grid-column: 1 / span 5; grid-row: 2; margin-top: var(--s-2); }
+    :global(.dir__photo) { grid-column: 6 / -1; grid-row: 1 / span 2; padding-right: var(--s-2); }
+  }
+
+  @media (min-width: 1280px) {
+    .dir__row--last .dir__sections, .dir__row--last .dir__side { grid-column: 1 / span 4; }
+    :global(.dir__photo) { grid-column: 5 / -1; }
+  }
+
+  /* Motion 2: hairlines of the scale draw from left, one after another (text is visible from the start) */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .dir__row[data-draw]::before { transform: scaleX(0); transition: transform 500ms var(--ease-out); transition-delay: var(--line-delay); }
+    :global(.js) .dir__row[data-draw].is-visible::before { transform: scaleX(1); }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+    :global(.js) .dir__row[data-draw]::before { transition-delay: 0ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dir__panel, .dir__row, :global(.dir__chev) { transition: none; }
+  }
+</style>
+
+<script>
+  const mq = window.matchMedia("(min-width: 1024px)");
+  const toggles = [...document.querySelectorAll<HTMLButtonElement>(".dir__toggle")];
+  const sync = () => {
+    toggles.forEach((b) => {
+      if (mq.matches) { b.setAttribute("tabindex", "-1"); b.setAttribute("aria-expanded", "true"); }
+      else b.removeAttribute("tabindex");
+    });
+  };
+  toggles.forEach((b, i) => {
+    if (!mq.matches && i !== 0) b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", () => {
+      if (mq.matches) return;
+      b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true");
+    });
+  });
+  sync();
+  mq.addEventListener("change", () => {
+    sync();
+    if (!mq.matches) toggles.forEach((b, i) => b.setAttribute("aria-expanded", i === 0 ? "true" : "false"));
+  });
+</script>

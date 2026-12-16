@@ -1,0 +1,58 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { stock, phone } from "../data/site";
+---
+<section id="stock" class="stk section" data-rec="U-R004" aria-labelledby="stk-title">
+  <div class="container">
+    <div class="stk__head">
+      <h2 id="stk-title" class="h2">Зараз на складі</h2>
+      <p class="stk__note">Позиції й статуси — за даними каталогу на 16.12.2026. Ціну та актуальну наявність уточнюйте за телефоном.</p>
+    </div>
+    <ul class="stk__list">
+      {stock.map((p) => (
+        <li class="stk__row">
+          <picture class="stk__img">
+            <source type="image/avif" srcset={`img/${p.img}-96.avif 96w, img/${p.img}-192.avif 192w`} sizes="(min-width: 1024px) 144px, (min-width: 768px) 120px, 88px" />
+            <img src={`img/${p.img}-192.webp`} srcset={`img/${p.img}-96.webp 96w, img/${p.img}-192.webp 192w`} sizes="(min-width: 1024px) 144px, (min-width: 768px) 120px, 88px" width="192" height="192" alt="" loading="lazy" decoding="async" />
+          </picture>
+          <div class="stk__main">
+            <FutureLink class="stk__name">{p.name}</FutureLink>
+            <p class="stk__meta"><span class="visually-hidden">Бренд: </span>{p.brand}</p>
+          </div>
+          <p class="stk__status">{p.status}</p>
+          <a class="tlink stk__ask" href={phone.href}><span>Запитати ціну й наявність</span><Icon name="right" /></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stk { padding-top: 0; }
+  .stk__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .stk__note { color: var(--color-muted); font-size: var(--fs-small); max-width: 36rem; }
+  .stk__list { display: grid; gap: 2px; }
+  .stk__row {
+    display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--s-2); row-gap: .25rem; align-items: center;
+    padding: var(--s-2); background: var(--color-surface);
+  }
+  .stk__img { grid-row: span 3; align-self: start; }
+  .stk__img img { width: 88px; height: 88px; object-fit: contain; transform: scale(1.15); }
+  .stk__img { display: block; overflow: hidden; }
+  .stk__main { min-width: 0; }
+  :global(.stk__name) { color: var(--color-text); font-weight: 600; min-height: 0; text-decoration-color: var(--color-line); }
+  .stk__meta { font-size: var(--fs-small); color: var(--color-muted); }
+  .stk__status { font-size: var(--fs-small); font-weight: 600; }
+  .stk__ask { justify-self: start; }
+  @media (min-width: 768px) {
+    .stk__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+    .stk__row { grid-template-columns: 120px minmax(0, 1fr) 9rem auto; column-gap: var(--s-4); padding: var(--s-2) var(--s-3) var(--s-2) var(--s-2); }
+    .stk__img { grid-row: auto; }
+    .stk__img img { width: 120px; height: 120px; }
+  }
+  @media (min-width: 1024px) {
+    .stk__row { grid-template-columns: 144px minmax(0, 1fr) 9rem auto; }
+    .stk__img img { width: 144px; height: 144px; }
+  }
+</style>

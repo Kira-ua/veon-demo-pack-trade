@@ -1,0 +1,71 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { phone, email, places, socials } from "../data/site";
+const pages = ["Каталог", "Про компанію", "Бренди", "Акції", "Очікується на складі", "Оплата і доставка", "Новини", "Вакансії", "Вхід для B2B"];
+const legal = ["Договір оферти", "Умови повернення", "Політика конфіденційності"];
+---
+<footer id="footer" class="ftr on-dark" data-rec="U-R009,S-R015">
+  <div class="container ftr__grid grid">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="#top" aria-label="PACK-TRADE, на початок сторінки">
+        <img src="img/logo-pack-trade.svg" alt="PACK-TRADE" width="283" height="53" />
+      </a>
+      <p class="ftr__about">Техніка й обладнання для бізнесу. Входимо у групу компаній А.ТОМ.</p>
+    </div>
+    <div class="ftr__col">
+      <p class="ftr__h">Зв’язок</p>
+      <a class="ftr__link ftr__phone" href={phone.href}>{phone.display}</a>
+      <p class="ftr__muted">{phone.hours}</p>
+      <a class="ftr__link" href={email.href}>{email.display}</a>
+      {places.map((p) => <p class="ftr__muted">{p.city}, {p.street}</p>)}
+    </div>
+    <div class="ftr__col">
+      <p class="ftr__h">Соцмережі групи А.ТОМ</p>
+      <ul class="ftr__list">
+        {socials.map((s) => <li><a class="ftr__link" href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}
+      </ul>
+    </div>
+    <div class="ftr__col ftr__col--pages">
+      <p class="ftr__h">Розділи</p>
+      <ul class="ftr__list ftr__list--2">
+        {pages.map((p) => <li><FutureLink>{p}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container ftr__bottom">
+    <p>© 2004–2026 PACK-TRADE</p>
+    <ul class="ftr__legal">
+      {legal.map((p) => <li><FutureLink>{p}</FutureLink></li>)}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--color-text); color: var(--color-on-dark); padding-block: var(--s-8) var(--s-4); }
+  .ftr__grid { row-gap: var(--s-6); }
+  .ftr__brand, .ftr__col { grid-column: 1 / -1; display: grid; align-content: start; gap: .25rem; }
+  .ftr__logo img { height: 32px; width: auto; }
+  .ftr__about { margin-top: var(--s-2); color: var(--color-muted-on-dark); max-width: 20rem; }
+  .ftr__h { font-size: var(--fs-small); color: var(--color-muted-on-dark); margin-bottom: .25rem; }
+  .ftr__link { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; text-decoration: none; }
+  .ftr__link:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: .25em; }
+  .ftr__phone { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; }
+  .ftr__muted { color: var(--color-muted-on-dark); font-size: var(--fs-small); }
+  .ftr__list--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .ftr__bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2);
+    margin-top: var(--s-8); padding-top: var(--s-3); border-top: 1px solid var(--color-line-on-dark);
+    font-size: var(--fs-small); color: var(--color-muted-on-dark);
+  }
+  .ftr__legal { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  @media (min-width: 768px) {
+    .ftr__brand { grid-column: 1 / -1; }
+    .ftr__col { grid-column: span 2; }
+    .ftr__col--pages { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .ftr__brand { grid-column: 1 / span 3; }
+    .ftr__col { grid-column: span 3; }
+    .ftr__col--pages { grid-column: span 3; }
+  }
+</style>

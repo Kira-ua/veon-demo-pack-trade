@@ -1,0 +1,63 @@
+---
+import Icon from "./Icon.astro";
+import { phone, email, places, channels } from "../data/site";
+---
+<section id="contacts" class="cnt" data-rec="U-R005,U-R007" aria-labelledby="cnt-title">
+  <div class="container">
+    <h2 id="cnt-title" class="cnt__title">Контакти</h2>
+    <a class="cnt__phone" href={phone.href} aria-label={`Подзвонити ${phone.display}`}>
+      <span class="cnt__ph1">{phone.head}</span><span>{phone.tail}</span>
+    </a>
+    <p class="cnt__hours">{phone.hours}</p>
+
+    <div class="cnt__grid grid">
+      <div class="cnt__col cnt__col--mail">
+        <p class="cnt__label">Поза робочим часом</p>
+        <a class="cnt__link" href={email.href}><Icon name="mail" /><span>{email.display}</span></a>
+        <p class="cnt__hint">Що підготувати до дзвінка або листа: техніка чи модель, кількість, місто доставки.</p>
+      </div>
+      {places.map((p) => (
+        <div class="cnt__col">
+          <p class="cnt__label">{p.city}</p>
+          <p class="cnt__addr">{p.street}</p>
+          <a class="cnt__link" href={p.map} target="_blank" rel="noopener noreferrer"><Icon name="route" /><span>Маршрут</span><span class="visually-hidden"> до {p.city} (Google Maps, нова вкладка)</span></a>
+        </div>
+      ))}
+      <div class="cnt__col">
+        <p class="cnt__label">Новини групи А.ТОМ</p>
+        <a class="cnt__link" href={channels.telegram} target="_blank" rel="noopener noreferrer"><span>Telegram-канал</span></a>
+        <a class="cnt__link" href={channels.viber} target="_blank" rel="noopener noreferrer"><span>Viber-спільнота</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cnt { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--section-y); }
+  .cnt__title { font-size: var(--fs-h3); line-height: 1; }
+  .cnt__phone {
+    display: inline-flex; flex-wrap: wrap; column-gap: .25em; margin-top: var(--s-3);
+    font-family: var(--font-display); font-weight: 800; font-size: var(--fs-phone-xl); line-height: .92; text-decoration: none;
+  }
+  .cnt__phone span { white-space: nowrap; }
+  .cnt__ph1 { margin-right: .25em; }
+  .cnt__phone:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .12em; }
+  .cnt__hours { margin-top: var(--s-2); font-size: var(--fs-lead); font-weight: 600; }
+  .cnt__grid { margin-top: var(--s-8); row-gap: var(--s-4); }
+  .cnt__col { grid-column: 1 / -1; display: grid; align-content: start; gap: .25rem; padding-top: var(--s-2); border-top: 1px solid var(--color-text); }
+  .cnt__label { font-size: var(--fs-small); font-weight: 600; }
+  .cnt__addr { font-size: var(--fs-lead); }
+  .cnt__link {
+    display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; justify-self: start;
+    font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+  }
+  .cnt__link :global(svg) { width: 22px; height: 22px; flex: none; }
+  .cnt__link:hover { text-decoration-thickness: 2px; }
+  .cnt__hint { font-size: var(--fs-small); max-width: 22rem; }
+  @media (min-width: 768px) {
+    .cnt__col { grid-column: span 2; }
+  }
+  @media (min-width: 1024px) {
+    .cnt__col { grid-column: span 3; }
+  }
+</style>

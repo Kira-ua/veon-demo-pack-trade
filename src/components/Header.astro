@@ -1,0 +1,179 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { nav, phone, email } from "../data/site";
+---
+<header id="header" class="hdr" data-rec="U-R001,U-R005">
+  <div class="hdr__in container">
+    <a class="hdr__logo" href="#top" aria-label="PACK-TRADE, на початок сторінки">
+      <img src="img/logo-pack-trade.svg" alt="PACK-TRADE" width="283" height="53" />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Основне меню">
+      <ul class="hdr__links">
+        {nav.map((n) => <li><a class="hdr__link" href={n.href}>{n.label}</a></li>)}
+        <li><FutureLink class="hdr__future">Каталог</FutureLink></li>
+      </ul>
+    </nav>
+
+    <a class="hdr__phone" href={phone.href}>
+      <span class="hdr__num">{phone.display}</span>
+      <span class="hdr__hours">{phone.hoursShort}, обід 13–14</span>
+    </a>
+    <a class="btn btn--accent btn--sm hdr__call" href={phone.href}><Icon name="phone" />Подзвонити</a>
+
+    <a class="hdr__icon hdr__icon--phone" href={phone.href} aria-label={`Подзвонити ${phone.display}`}><Icon name="phone" /></a>
+    <button class="hdr__icon hdr__menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню">
+      <Icon name="menu" />
+    </button>
+  </div>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="menu__top container">
+      <a class="hdr__logo" href="#top" data-close aria-label="PACK-TRADE, на початок сторінки">
+        <img src="img/logo-pack-trade.svg" alt="PACK-TRADE" width="283" height="53" />
+      </a>
+      <button class="hdr__icon menu__close" type="button" aria-label="Закрити меню" data-close><Icon name="close" /></button>
+    </div>
+    <div class="menu__body container">
+      <ul class="menu__links">
+        {nav.map((n) => <li><a class="menu__link" href={n.href} data-close>{n.label}</a></li>)}
+        <li><FutureLink class="menu__future">Каталог</FutureLink></li>
+      </ul>
+      <div class="menu__contact">
+        <a class="menu__phone" href={phone.href}>{phone.display}</a>
+        <p class="muted">{phone.hours}</p>
+        <a class="tlink" href={email.href}><Icon name="mail" />{email.display}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--color-surface); }
+  .hdr::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--color-line);
+    transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease-out);
+  }
+  :global(.is-scrolled) .hdr::after { transform: scaleX(1); }
+  .hdr__in { display: flex; align-items: center; gap: var(--s-2); height: var(--header-h); }
+  .hdr__logo { display: block; margin-right: auto; flex: none; }
+  .hdr__logo img { height: 26px; width: auto; transform-origin: left center; transition: transform 250ms var(--ease-out); }
+  :global(.is-scrolled) .hdr__in .hdr__logo img { transform: scale(.85); }
+
+  .hdr__nav, .hdr__phone, .hdr__call { display: none; }
+  .hdr__icon {
+    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 0; border-radius: var(--radius); background: transparent; color: var(--color-text); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__icon:hover { background: var(--color-bg); }
+  .hdr__icon--phone { background: var(--color-accent); }
+  .hdr__icon--phone:hover { background: var(--color-text); color: var(--color-surface); }
+  .hdr__menu-btn { display: none; }
+  :global(.js) .hdr__menu-btn { display: inline-flex; }
+
+  @media (min-width: 640px) {
+    .hdr__phone { display: flex; }
+    .hdr__icon--phone { display: none; }
+  }
+  .hdr__phone { flex-direction: column; line-height: 1.1; text-decoration: none; padding: .25rem 0; }
+  .hdr__num { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; }
+  .hdr__hours { font-size: .8125rem; color: var(--color-muted); }
+  .hdr__phone:hover .hdr__num { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+  @media (min-width: 1024px) {
+    .hdr__logo img { height: 34px; }
+    .hdr__call { display: inline-flex; }
+    .hdr__in { gap: var(--s-4); }
+  }
+  @media (min-width: 1280px) {
+    .hdr__nav { display: block; }
+    .hdr__menu-btn, :global(.js) .hdr__menu-btn { display: none; }
+    .hdr__logo { margin-right: 0; }
+    .hdr__nav { margin-right: auto; }
+  }
+  .hdr__links { display: flex; align-items: center; gap: var(--s-3); }
+  .hdr__link {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 600; text-decoration: none;
+  }
+  .hdr__link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; background: var(--color-accent);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .hdr__link:hover::after, .hdr__link.is-current::after { transform: scaleX(1); }
+  :global(.hdr__future) { font-size: .9375rem; }
+
+  /* Full-screen menu sheet (mobile and tablet) */
+  .menu { position: fixed; inset: 0; z-index: 60; background: var(--color-surface); overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
+  .menu__body { display: grid; gap: var(--s-6); padding-block: var(--s-4) var(--s-6); }
+  .menu__links { display: grid; gap: var(--s-1); }
+  .menu__link {
+    display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; text-decoration: none;
+  }
+  .menu__link:active { background: var(--color-bg); }
+  :global(.menu__future) { font-family: var(--font-display); font-weight: 700; font-size: 2rem; min-height: 56px; }
+  .menu__contact { display: grid; gap: var(--s-1); }
+  .menu__phone { font-family: var(--font-display); font-weight: 800; font-size: 2.25rem; line-height: 1.1; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .hdr::after, .hdr__logo img { transition: none; }
+    :global(.is-scrolled) .hdr__in .hdr__logo img { transform: none; }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const onScroll = () => root.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const btn = document.querySelector<HTMLButtonElement>(".hdr__menu-btn");
+  const menu = document.getElementById("menu");
+  if (btn && menu) {
+    const close = (focusBack = true) => {
+      menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+      if (focusBack) btn.focus();
+    };
+    const open = () => {
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      menu.querySelector<HTMLElement>(".menu__link")?.focus();
+    };
+    btn.addEventListener("click", open);
+    menu.querySelectorAll<HTMLElement>("[data-close]").forEach((el) =>
+      el.addEventListener("click", () => close(el.tagName === "BUTTON")),
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) close();
+      if (e.key === "Tab" && !menu.hidden) {
+        const items = [...menu.querySelectorAll<HTMLElement>("a, button, [tabindex='0']")];
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
+    });
+  }
+
+  // Current anchor in the nav: observe every section of the page, so a section without its own
+  // menu item (hero, stock, trust, footer) clears the highlight instead of leaving the previous one on.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".hdr__link")];
+  const sections = [...document.querySelectorAll<HTMLElement>("main section[id], footer[id]")];
+  if ("IntersectionObserver" in window && links.length && sections.length) {
+    const setCurrent = (id: string) => links.forEach((a) => {
+      const on = a.hash === `#${id}`;
+      a.classList.toggle("is-current", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((t) => io.observe(t));
+  }
+</script>

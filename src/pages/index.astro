@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Atom from "../components/Atom.astro";
+import Services from "../components/Services.astro";
+import Stock from "../components/Stock.astro";
+import Trust from "../components/Trust.astro";
+import Delivery from "../components/Delivery.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { socials } from "../data/site";
+
+const title = "PACK-TRADE — техніка й обладнання для бізнесу, Житомир | з 2004 року";
+const description = "Пакувальне обладнання й матеріали, складська, спец- і агротехніка, навісне A.TOM власного виробництва, запчастини JCB. Доставка по Україні. +38 (067) 411-44-10";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#org",
+      name: "PACK-TRADE",
+      foundingDate: "2004",
+      telephone: "+380674114410",
+      email: "info@pack-trade.com",
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      "@type": "LocalBusiness",
+      name: "PACK-TRADE, Житомир",
+      parentOrganization: { "@id": "#org" },
+      telephone: "+380674114410",
+      email: "info@pack-trade.com",
+      address: { "@type": "PostalAddress", streetAddress: "вул. Коростишівська, 45", addressLocality: "Житомир", postalCode: "10007", addressCountry: "UA" },
+      openingHours: "Mo-Fr 09:00-18:00",
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Atom />
+  <Services />
+  <Stock />
+  <Trust />
+  <Delivery />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>

@@ -1,0 +1,40 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { services, phone } from "../data/site";
+---
+<section id="services" class="svc section" data-rec="U-R003" aria-labelledby="svc-title">
+  <div class="container grid svc__grid">
+    <div class="svc__head">
+      <h2 id="svc-title" class="h2">Послуги</h2>
+      <p class="svc__intro">Робота не закінчується продажем: запускаємо, обслуговуємо, здаємо в оренду.</p>
+      <a class="btn btn--accent svc__cta" href={phone.href}><Icon name="phone" />Подзвонити</a>
+    </div>
+    <ol class="svc__list">
+      {services.map((s) => (
+        <li class="svc__row">
+          <h3 class="svc__name">{s.title}</h3>
+          <p class="svc__text">{s.text}</p>
+          <FutureLink class="svc__more">Детальніше</FutureLink>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .svc__grid { row-gap: var(--s-6); }
+  .svc__head, .svc__list { grid-column: 1 / -1; }
+  .svc__intro { margin-top: var(--s-2); color: var(--color-muted); max-width: 22rem; }
+  .svc__cta { margin-top: var(--s-4); }
+  .svc__row { display: grid; gap: .5rem; padding-block: var(--s-3); border-top: 1px solid var(--color-line); }
+  .svc__row:last-child { border-bottom: 1px solid var(--color-line); }
+  .svc__name { font-size: var(--fs-h3); line-height: 1.05; }
+  .svc__text { color: var(--color-muted); max-width: 34rem; }
+  :global(.svc__more) { justify-self: start; }
+  @media (min-width: 1024px) {
+    .svc__head { grid-column: 1 / span 4; align-self: start; position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+    .svc__list { grid-column: 5 / -1; }
+    .svc__row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; column-gap: var(--col-gap); align-items: baseline; }
+  }
+</style>

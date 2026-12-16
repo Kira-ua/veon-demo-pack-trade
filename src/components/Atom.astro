@@ -1,0 +1,87 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import Pic from "./Pic.astro";
+import { phone, email } from "../data/site";
+const exportTo = ["Польща", "Молдова", "Казахстан", "Норвегія", "Бахрейн"];
+---
+<section id="atom" class="atom section on-dark" data-rec="U-R003" aria-labelledby="atom-title">
+  <div class="container grid atom__grid">
+    <div class="atom__text">
+      <h2 id="atom-title" class="h2 atom__title">A.TOM — навісне обладнання, яке ми виробляємо самі</h2>
+      <p class="lead atom__lead">Понад 100 моделей для навантажувачів, екскаваторів і тракторів. Підкажемо, яка модель підійде до вашої машини.</p>
+      <div class="atom__export">
+        <p class="atom__label">Експортуємо до країн</p>
+        <ul class="atom__countries">{exportTo.map((c) => <li>{c}</li>)}</ul>
+      </div>
+      <p class="atom__pins">Пальці для спецтехніки та навісного обладнання виготовляємо під замовлення.</p>
+      <div class="atom__actions">
+        <a class="btn btn--accent" href={phone.href}><Icon name="phone" />Підібрати модель</a>
+        <a class="btn btn--line btn--sm" href={email.href}><Icon name="mail" />Надіслати запит</a>
+      </div>
+      <FutureLink class="atom__catalog">Каталог A.TOM</FutureLink>
+    </div>
+
+    <ul class="atom__mosaic" aria-label="Вироби A.TOM">
+      <li class="tile tile--a">
+        <Pic name="atom-shchitka" widths={[480, 800, 1000]} width={1000} height={667} sizes="(min-width: 1024px) 38vw, 100vw"
+          alt="Щітка дорожня з баком A.TOM 2500 на бруківці" />
+        <p class="tile__cap">Щітка дорожня, комунальна з баком A.TOM 2500</p>
+      </li>
+      <li class="tile tile--b tile--plate">
+        <Pic name="atom-kivsh" widths={[480, 820]} width={820} height={440} sizes="(min-width: 1024px) 19vw, 50vw"
+          alt="Ківш A.TOM 1 м³ Evolution з ножем Hardox" />
+        <p class="tile__cap">Ківш A.TOM 1 м³ Evolution, ніж Hardox</p>
+      </li>
+      <li class="tile tile--c tile--plate">
+        <Pic name="atom-korchuvach" widths={[480, 800]} width={800} height={533} sizes="(min-width: 1024px) 19vw, 50vw"
+          alt="Корчувач дерев і пнів A.TOM M" />
+        <p class="tile__cap">Корчувач дерев, пнів A.TOM M</p>
+      </li>
+      <li class="tile tile--d">
+        <Pic name="atom-karetka" widths={[480, 800]} width={800} height={533} sizes="(min-width: 1024px) 57vw, 100vw"
+          alt="Каретка з вилами A.TOM ISO 3 на телескопічному навантажувачі" />
+        <p class="tile__cap">Каретка з вилами для палет A.TOM ISO 3</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .atom { background: var(--color-text); color: var(--color-on-dark); }
+  .atom__grid { row-gap: var(--s-6); }
+  .atom__text, .atom__mosaic { grid-column: 1 / -1; }
+  .atom__title { max-width: 18ch; }
+  .atom__lead { margin-top: var(--s-3); max-width: 32rem; }
+  .atom__export { margin-top: var(--s-4); padding-top: var(--s-2); border-top: 1px solid var(--color-line-on-dark); }
+  .atom__label { font-size: var(--fs-small); color: var(--color-muted-on-dark); }
+  .atom__countries { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .5rem; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: 1.1; }
+  .atom__pins { margin-top: var(--s-3); color: var(--color-muted-on-dark); max-width: 32rem; }
+  .atom__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-4); }
+  :global(.atom__catalog) { margin-top: var(--s-1); }
+
+  .atom__mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); }
+  .tile { margin: 0; display: grid; align-content: start; gap: .5rem; min-width: 0; }
+  .tile :global(picture) { display: block; overflow: hidden; background: var(--color-steel); }
+  .tile :global(img) { width: 100%; height: auto; object-fit: cover; transition: transform 400ms var(--ease-out); }
+  .tile--plate :global(picture) { background: var(--color-surface); }
+  .tile--plate :global(img) { object-fit: contain; }
+  .tile--a, .tile--d { grid-column: 1 / -1; }
+  .tile--a :global(img), .tile--d :global(img) { aspect-ratio: 3 / 2; }
+  .tile--b :global(img), .tile--c :global(img) { aspect-ratio: 4 / 3; }
+  .tile__cap { font-size: var(--fs-small); color: var(--color-muted-on-dark); }
+
+  @media (min-width: 1024px) {
+    .atom__text { grid-column: 1 / span 5; align-self: start; position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+    .atom__mosaic { grid-column: 6 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .tile--a { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+    .tile--b { grid-column: 5 / span 2; grid-row: 1; }
+    .tile--c { grid-column: 5 / span 2; grid-row: 2; }
+    .tile--d { grid-column: 2 / span 5; grid-row: 3; }
+    .tile--a :global(img) { aspect-ratio: 4 / 3.4; }
+    .tile--b :global(img), .tile--c :global(img) { aspect-ratio: 1 / 1; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tile:hover :global(img) { transform: scale(1.02); }
+  }
+</style>

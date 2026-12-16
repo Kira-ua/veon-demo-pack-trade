@@ -1,0 +1,22 @@
+---
+// Responsive client photo from /public/img: AVIF + WebP sources with srcset, explicit size, lazy by default.
+interface Props {
+  name: string;            // file stem in /img, e.g. "atom-kivsh" -> img/atom-kivsh-480.webp
+  widths: number[];        // generated widths
+  sizes: string;
+  alt: string;
+  width: number;           // intrinsic size of the largest file (aspect ratio)
+  height: number;
+  eager?: boolean;
+  class?: string;
+}
+const { name, widths, sizes, alt, width, height, eager = false, class: cls } = Astro.props;
+const set = (ext: string) => widths.map((w) => `img/${name}-${w}.${ext} ${w}w`).join(", ");
+const largest = widths[widths.length - 1];
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={set("webp")} sizes={sizes} />
+  <img src={`img/${name}-${largest}.webp`} alt={alt} width={width} height={height}
+    loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} fetchpriority={eager ? "high" : "auto"} />
+</picture>

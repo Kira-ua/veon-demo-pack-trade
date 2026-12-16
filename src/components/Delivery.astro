@@ -1,0 +1,52 @@
+---
+import FutureLink from "./FutureLink.astro";
+---
+<section id="delivery" class="dlv section" aria-labelledby="dlv-title">
+  <div class="container grid dlv__grid">
+    <h2 id="dlv-title" class="h2 dlv__title">Доставка й оплата</h2>
+    <p class="dlv__free">Завантаження вашого транспорту — безкоштовно</p>
+    <div class="dlv__col dlv__col--a">
+      <h3 class="dlv__h">Доставка по всій Україні</h3>
+      <ul class="dlv__list">
+        <li>Власним транспортом, вартість залежить від відстані</li>
+        <li>Нова пошта, Meest, Delivery, Укрпошта</li>
+        <li>Кур’єром</li>
+        <li>Самовивіз</li>
+      </ul>
+    </div>
+    <div class="dlv__col dlv__col--b">
+      <h3 class="dlv__h">Оплата</h3>
+      <ul class="dlv__list">
+        <li>Безготівковий розрахунок</li>
+        <li>Готівка</li>
+        <li>Банківський переказ на рахунок компанії</li>
+      </ul>
+      <p class="dlv__who">Для юридичних і фізичних осіб.</p>
+      <FutureLink class="dlv__more">Умови оплати й доставки</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Full width: title, then the free-loading condition as a statement line (ink, not the blue of actions),
+     then two lists side by side with no empty left column (review-finish.md #3, #5). */
+  .dlv__grid { row-gap: var(--s-4); }
+  .dlv__title, .dlv__free, .dlv__col { grid-column: 1 / -1; }
+  .dlv__free {
+    padding-block: var(--s-2); border-block: 1px solid var(--color-text);
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: 1.05;
+  }
+  .dlv__h { font-size: var(--fs-h3); line-height: 1.05; padding-bottom: var(--s-2); border-bottom: 1px solid var(--color-text); }
+  .dlv__list li { padding-block: .875rem; border-bottom: 1px solid var(--color-line); }
+  .dlv__who { margin-top: var(--s-2); color: var(--color-muted); }
+  @media (min-width: 768px) {
+    .dlv__col--a { grid-column: 1 / span 2; }
+    .dlv__col--b { grid-column: 3 / span 2; }
+  }
+  @media (min-width: 1024px) {
+    .dlv__grid { row-gap: var(--s-6); }
+    .dlv__free { font-size: var(--fs-jcb); }
+    .dlv__col--a { grid-column: 1 / span 6; }
+    .dlv__col--b { grid-column: 7 / span 6; }
+  }
+</style>
